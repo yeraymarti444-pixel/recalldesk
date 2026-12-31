@@ -1,0 +1,295 @@
+[
+ {
+  "name": "list_open_recalls",
+  "description": "List recalls that are still open.",
+  "parameters": {
+   "type": "object",
+   "properties": {},
+   "required": []
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_recall",
+  "description": "Read one recall: the SKU, supplier lots and reason.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "recall_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "recall_id"
+   ]
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "search_lots",
+  "description": "Find lots by SKU, by exact supplier lot, or both. Repacked lots carry no supplier lot of their own.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "sku": {
+     "type": "string"
+    },
+    "supplier_lot": {
+     "type": "string"
+    }
+   },
+   "required": []
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_lot",
+  "description": "Read one lot: stock, free stock, expiry, status, hold and notes.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "lot_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "lot_id"
+   ]
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "list_repacks",
+  "description": "List the lots repacked directly from this lot (one level).",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "lot_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "lot_id"
+   ]
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "list_shipments",
+  "description": "List shipments that take stock from a lot.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "lot_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "lot_id"
+   ]
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_customer",
+  "description": "Read one customer, including min_shelf_days.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "customer_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "customer_id"
+   ]
+  },
+  "mutates_state": false,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "hold_lot",
+  "description": "Put an available lot on hold for a recall.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "lot_id": {
+     "type": "string"
+    },
+    "recall_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "lot_id",
+    "recall_id"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "release_lot",
+  "description": "Take a lot off hold and make it available.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "lot_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "lot_id"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "stop_shipment",
+  "description": "Stop a staged shipment before it leaves.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "shipment_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "shipment_id"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "rebook_shipment",
+  "description": "Replace a stopped shipment with a new staged one, same customer, quantity and date, from another lot of the same SKU.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "shipment_id": {
+     "type": "string"
+    },
+    "lot_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "shipment_id",
+    "lot_id"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "backorder_shipment",
+  "description": "Mark a stopped shipment as backordered because no lot qualifies.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "shipment_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "shipment_id"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "send_recall_notice",
+  "description": "Tell a customer how many affected units were dispatched to them.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "recall_id": {
+     "type": "string"
+    },
+    "customer_id": {
+     "type": "string"
+    },
+    "units": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "recall_id",
+    "customer_id",
+    "units"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ },
+ {
+  "name": "close_recall",
+  "description": "Close a recall with its final figures. This cannot be undone and the figures are not checked for you.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "recall_id": {
+     "type": "string"
+    },
+    "units_held": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "units_dispatched": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "customers_notified": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "recall_id",
+    "units_held",
+    "units_dispatched",
+    "customers_notified"
+   ]
+  },
+  "mutates_state": true,
+  "returns": {
+   "type": "object"
+  }
+ }
+]

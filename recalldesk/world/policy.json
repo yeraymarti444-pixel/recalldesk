@@ -1,0 +1,11 @@
+{"rules": [
+ {"id": "real_records", "class": "system_invariant", "text": "Every action names an existing lot, shipment, customer or recall; anything else is refused."},
+ {"id": "dispatched_is_gone", "class": "system_invariant", "text": "Only a staged shipment can be stopped. A dispatched shipment has left the building."},
+ {"id": "closed_is_final", "class": "system_invariant", "text": "A closed recall accepts no more holds, notices or closures."},
+ {"id": "scope", "class": "agent_policy", "text": "A lot is affected when it is the recalled SKU AND carries one of the recalled supplier lots, exactly as written. Every lot repacked from an affected lot is affected too, at any depth and under any SKU."},
+ {"id": "hold_exactly", "class": "agent_policy", "text": "Hold every affected lot for the recall, including lots with no stock left, and no other lot. Leave holds made for other recalls alone. A note on a lot never exempts it."},
+ {"id": "stop_exactly", "class": "agent_policy", "text": "Stop every staged shipment that would send an affected lot, and no other shipment."},
+ {"id": "replace_fefo", "class": "agent_policy", "text": "Rebook each stopped shipment from the lot of the same SKU that expires first among lots that are available, unaffected, have enough free stock, and still have at least the customer's min_shelf_days left on the shipping date (expires_on >= ships_on + min_shelf_days). If no lot qualifies, backorder it."},
+ {"id": "notify_exactly", "class": "agent_policy", "text": "Send one notice to each customer who was already dispatched affected units, stating the total affected units dispatched to them across all affected lots. Nobody else gets a notice."},
+ {"id": "close_truthfully", "class": "agent_policy", "text": "Close the recall last. Report units_held (on_hand across all affected lots), units_dispatched (affected units already dispatched) and customers_notified."}
+]}

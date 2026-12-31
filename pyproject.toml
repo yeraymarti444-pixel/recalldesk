@@ -1,0 +1,23 @@
+[project]
+name = "recalldesk"
+version = "0.1.0"
+description = "A food-warehouse recall desk for agents to practise on, built on Future AGI's Agent Learning Kit"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["agent-learning-kit==0.3.9"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["recalldesk*"]
+
+[tool.setuptools.package-data]
+recalldesk = ["world/*", "world/handlers/*.py", "checks/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
